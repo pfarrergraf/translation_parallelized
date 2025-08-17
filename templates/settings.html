@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - {{ APP_NAME }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://rsms.me/">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="bg-slate-900 text-slate-200 antialiased">
+
+    <!-- Header -->
+    <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-30">
+        <nav class="container mx-auto px-4 lg:px-6 py-3 flex justify-between items-center">
+            <a href="/" class="text-xl font-bold flex items-center space-x-2 text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sky-400" viewBox="0 0 20 20"
+                    fill="currentColor">
+                    <path
+                        d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" />
+                </svg>
+                <span>{{ APP_NAME }}</span>
+            </a>
+            <div class="flex items-center space-x-2 border border-slate-600 rounded-lg p-1">
+                <a href="/dashboard"
+                    class="text-slate-300 hover:bg-slate-700/50 hover:text-white font-semibold px-4 py-1.5 rounded-md text-sm transition">Dashboard</a>
+                <a href="/settings"
+                    class="bg-slate-700 text-white font-semibold px-4 py-1.5 rounded-md text-sm">Settings</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 lg:p-6">
+        <div class="max-w-3xl mx-auto">
+            <form id="settings-form" class="card p-8 space-y-8">
+                <h1 class="text-2xl font-bold text-white">Application Settings</h1>
+
+                <!-- AI/Model Settings -->
+                <div class="border-t border-slate-700 pt-6">
+                    <h2 class="text-lg font-semibold text-sky-400 mb-1">AI & Model Configuration</h2>
+                    <p class="text-sm text-slate-400 mb-6">Adjust the core models for transcription and translation.
+                        Larger models are more accurate but require more processing power.</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="model-size" class="block text-sm font-medium text-slate-300 mb-1">Translation
+                                Model Size</label>
+                            <select id="model-size" class="form-select">
+                                <option value="base">Base (Fastest)</option>
+                                <option value="medium">Medium (Balanced)</option>
+                                <option value="large-v2">Large (Most Accurate)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="blocksize" class="block text-sm font-medium text-slate-300 mb-1">Processing
+                                Block Size</label>
+                            <select id="blocksize" class="form-select">
+                                <option value="256">256</option>
+                                <option value="512">512 (Default)</option>
+                                <option value="1024">1024</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text-to-Speech Settings -->
+                <div class="border-t border-slate-700 pt-6">
+                    <h2 class="text-lg font-semibold text-sky-400 mb-1">Text-to-Speech (TTS) Voice</h2>
+                    <p class="text-sm text-slate-400 mb-6">Choose the voice and model for the translated audio output.
+                        Availability depends on your ElevenLabs API key.</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="tts-voice-id"
+                                class="block text-sm font-medium text-slate-300 mb-1">Voice</label>
+                            <select id="tts-voice-id" class="form-select" disabled>
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                        <div>
+                            <label for="tts-model-id" class="block text-sm font-medium text-slate-300 mb-1">TTS
+                                Model</label>
+                            <select id="tts-model-id" class="form-select" disabled>
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                    </div>
+                    <div id="elevenlabs-notice" class="mt-4 text-sm text-yellow-400 hidden">
+                        Requires a valid ElevenLabs API key to enable TTS options.
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="border-t border-slate-700 pt-6 flex justify-end space-x-4">
+                    <a href="/dashboard" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" id="save-settings-btn" class="btn btn-primary">Save Settings</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="/static/js/settings.js"></script>
+</body>
+
+</html>

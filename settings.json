@@ -1,0 +1,17 @@
+{
+    "is_running": false,
+    "conference_name": "Live Event",
+    "model_size": "medium",
+    "blocksize": 512,
+    "input_device_name": "Line",
+    "input_device_id": "1",
+    "input_device_host_api": "AG06/AG03)",
+    "source_lang": "de",
+    "output_channels": [
+        "EN-US"
+    ],
+    "tts_voice_id": "Im2Ohyl69T6AzstyhhQJ",
+    "tts_model_id": "eleven_multilingual_v2",
+    "deepl_available": false,
+    "elevenlabs_available": true
+}

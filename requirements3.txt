@@ -1,0 +1,22 @@
+--extra-index-url https://download.pytorch.org/whl/cu121
+faster-whisper
+aiortc
+aiohttp
+aiohttp-jinja2
+elevenlabs
+deepl
+python-dotenv
+silero_vad
+soundfile
+sounddevice
+numpy
+deep-translator
+transformers
+sentencepiece
+sacremoses
+torch
+torchvision
+torchaudio
+psutil
+
+RealtimeSTT

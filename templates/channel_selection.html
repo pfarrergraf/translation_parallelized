@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Language - Church Translator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://rsms.me/">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="bg-slate-900 text-slate-200 antialiased flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-md mx-auto p-4">
+        <div class="text-center mb-8">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-sky-400 mx-auto" viewBox="0 0 20 20"
+                fill="currentColor">
+                <path
+                    d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" />
+            </svg>
+            <h1 class="text-3xl font-bold text-white mt-2">{{ conference_name }}</h1>
+            <p class="text-slate-400 text-lg">Please select your listening language.</p>
+        </div>
+
+        <form action="/listen" method="get">
+            <input type="hidden" name="lang" id="selected-lang">
+
+            <div id="channel-grid" class="grid grid-cols-2 gap-4">
+                <!-- Example Channel Card. This will be populated by Jinja2 -->
+                {% for lang in languages %}
+                <div class="channel-card cursor-pointer bg-slate-800 border-2 border-slate-700 rounded-xl p-6 text-center hover:border-sky-500 hover:bg-slate-700 transition duration-200"
+                    data-lang="{{ lang.code }}">
+                    <span class="text-xl font-semibold text-white">{{ lang.name }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="mt-8">
+                <button type="submit" id="start-listening-btn"
+                    class="w-full bg-sky-600 text-white font-bold py-4 rounded-lg text-lg transition opacity-50 cursor-not-allowed"
+                    disabled>
+                    Start Listening
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.channel-card');
+        const selectedLangInput = document.getElementById('selected-lang');
+        const listenButton = document.getElementById('start-listening-btn');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Update hidden input
+                const langCode = card.dataset.lang;
+                selectedLangInput.value = langCode;
+
+                // Update styles
+                cards.forEach(c => c.classList.remove('border-sky-500', 'bg-slate-700', 'ring-2', 'ring-sky-500'));
+                card.classList.add('border-sky-500', 'bg-slate-700', 'ring-2', 'ring-sky-500');
+
+                // Enable button
+                listenButton.disabled = false;
+                listenButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            });
+        });
+    </script>
+
+</body>
+
+</html>
