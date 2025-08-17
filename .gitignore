@@ -1,0 +1,14 @@
+**/envbot/ 
+**/resources/ 
+**/activate_env.bat 
+**/__pycache__/
+**/.env
+**/whisper_models/
+**/chat_tts/
+**/build/
+**/dist/
+**/models
+/venv/
+/.venv/
+analytics.db
+analytics
